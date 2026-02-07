@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>For Thasha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e8,#ffc2d1,#ffb3c6);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* sections */
+section{
+    padding:60px 20px;
+}
+
+h1{
+    font-size:38px;
+    font-weight:700;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+/* glass card */
+.card{
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    max-width:700px;
+    margin:auto;
+}
+
+/* buttons */
+button{
+    background:white;
+    color:#ff4d8d;
+    border:none;
+    padding:12px 25px;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* gallery */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:10px;
+}
+.gallery img{
+    width:100%;
+    border-radius:15px;
+}
+
+/* hearts animation */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    animation: float 6s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* countdown */
+#countdown{
+    font-size:26px;
+    font-weight:bold;
+}
+
+/* surprise */
+#surprise{
+    display:none;
+    font-size:24px;
+    margin-top:20px;
+}
+
+/* flip book */
+.book-container{
+    position:relative;
+    width:260px;
+    height:340px;
+    margin:auto;
+    perspective:1200px;
+}
+
+.page{
+    width:100%;
+    height:100%;
+    position:absolute;
+    background:white;
+    color:#ff4d8d;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    backface-visibility:hidden;
+    transition:transform 1s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.page img{
+    width:100%;
+    border-radius:10px;
+}
+
+.flipped{
+    transform:rotateY(-180deg);
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<section>
+<h1>For My One & Only Thasha 💕</h1>
+<p>Forever yours, Taha</p>
+</section>
+
+<!-- COUNTDOWN -->
+<section>
+<div class="card">
+<h2>Countdown To Our Special Day ❤️</h2>
+<div id="countdown"></div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section>
+<h2>Our Memories 📸</h2>
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+</div>
+</section>
+
+<!-- LETTER -->
+<section>
+<div class="card">
+<h2>My Love Letter 💌</h2>
+<p>
+Thasha,<br><br>
+
+Since you came into my life, everything feels brighter and happier.  
+Your smile, your laugh, your little habits — I love all of it.<br><br>
+
+Thank you for loving me and always being there for me.  
+I promise to stay by your side, support you, protect you, and choose you every single day.<br><br>
+
+You are my favorite person, my peace, and my forever.<br><br>
+
+I love you so much ❤️<br>
+– Taha
+</p>
+</div>
+</section>
+
+<!-- FLIP BOOK -->
+<section>
+<h2>Our Story Book 📖</h2>
+
+<div class="book-container">
+
+<div class="page" id="p1">The day I met Thasha ❤️</div>
+<div class="page" id="p2"><img src="photo1.jpg"></div>
+<div class="page" id="p3">Our first date together 🌸</div>
+<div class="page" id="p4"><img src="photo2.jpg"></div>
+<div class="page" id="p5">Forever with you, Thasha 💍</div>
+
+</div>
+
+<br>
+<button onclick="flip()">Next Page ➜</button>
+</section>
+
+<!-- SURPRISE -->
+<section>
+<button onclick="showSurprise()">Open Surprise 🎁</button>
+<div id="surprise">I LOVE YOU FOREVER THASHA 💖</div>
+</section>
+
+<script>
+
+/* floating hearts */
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.innerHTML="💖";
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*25)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},300);
+
+/* surprise */
+function showSurprise(){
+    document.getElementById("surprise").style.display="block";
+}
+
+/* flip book */
+let current=1;
+function flip(){
+    current++;
+    let page=document.getElementById("p"+current);
+    if(page){
+        page.classList.add("flipped");
+    }
+}
+
+/* countdown */
+let target=new Date("2026-02-14").getTime(); // change date
+
+setInterval(()=>{
+let now=new Date().getTime();
+let gap=target-now;
+
+let d=Math.floor(gap/(1000*60*60*24));
+let h=Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+let m=Math.floor((gap%(1000*60*60))/(1000*60));
+let s=Math.floor((gap%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+d+"d "+h+"h "+m+"m "+s+"s";
+},1000);
+
+</script>
+
+</body>
+</html>
